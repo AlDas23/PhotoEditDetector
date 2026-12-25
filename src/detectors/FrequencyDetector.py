@@ -234,11 +234,11 @@ class FrequencyDetector:
         dq = float(np.mean(list(res.doubleQuant.values()))) if res.doubleQuant else 0.0
 
         res.scores = {
-            "resampling": min(max(res.resamplingPeak - 6.0, 0.0) / 6.0, 1.0),
-            "doubleQuant": min(dq / 0.3, 1.0),
+            "resampling": min(max(res.resamplingPeak - 7.0, 0.0) / 9.0, 1.0),
+            "doubleQuant": min(dq / 0.5, 1.0),
             "gridInconsistency": min(max(res.gridInconsistency - 0.1, 0.0) / 0.3, 1.0),
-            "spectralPeaks": min(res.spectralPeakRatio / 0.002, 1.0),
-            "blockHf": min(z_outliers / 0.06, 1.0),
+            "spectralPeaks": min(res.spectralPeakRatio / 0.004, 1.0),
+            "blockHf": min(z_outliers / 0.12, 1.0),
         }
         weights = {
             "resampling": 0.25,
@@ -251,9 +251,9 @@ class FrequencyDetector:
         strongest = 0.5 * max(res.scores.values())
         res.score = float(np.clip(max(weighted, strongest), 0.0, 1.0))
 
-        if res.score > 0.6:
+        if res.score > 0.65:
             res.verdict = "Likely edited"
-        elif res.score > 0.3:
+        elif res.score > 0.40:
             res.verdict = "Suspicious"
         else:
             res.verdict = "No frequency anomalies found"

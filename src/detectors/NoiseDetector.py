@@ -97,16 +97,16 @@ class NoiseDetector:
         channel_imbalance = float(np.std(sigmas) / (np.mean(sigmas) + 1e-6))
 
         score = (
-            0.45 * min(mean_z_outliers / 0.25, 1.0)
-            + 0.25 * min(mean_low / 0.5, 1.0)
-            + 0.15 * min(mean_high / 0.2, 1.0)
-            + 0.15 * min(channel_imbalance / 0.35, 1.0)
+            0.40 * min(mean_z_outliers / 0.40, 1.0)
+            + 0.25 * min(mean_low / 0.75, 1.0)
+            + 0.15 * min(mean_high / 0.35, 1.0)
+            + 0.15 * min(channel_imbalance / 0.55, 1.0)
         )
         res.score = float(np.clip(score, 0.0, 1.0))
 
-        if res.score > 0.6:
+        if res.score > 0.65:
             res.verdict = "Likely edited"
-        elif res.score > 0.3:
+        elif res.score > 0.40:
             res.verdict = "Suspicious"
         else:
             res.verdict = "No noise anomalies found"
