@@ -1,3 +1,5 @@
+import matplotlib.pyplot as plt
+
 from extra.ImageLoader import ImageLoader
 from detectors.HistogramDetector import HistogramDetector
 from detectors.NoiseDetector import NoiseDetector
@@ -6,7 +8,7 @@ from detectors.FrequencyDetector import FrequencyDetector
 
 class CLIMain:
     @staticmethod
-    def RunTests(imgPath: str, showPlots: bool = True):
+    def RunTests(imgPath: str):
         loader = ImageLoader(imgPath)
         loader.loadImage()
         image = loader.getCopy()
@@ -29,8 +31,8 @@ class CLIMain:
                 f"roughness={rough:.3f} combScore={comb:.3f} "
                 f"clipping=({low:.4f}, {high:.4f})"
             )
-        if showPlots:
-            hd.Plot(hres)
+        hd.Plot(hres)
+        plt.show()
 
         print("-" * 60)
 
@@ -46,8 +48,8 @@ class CLIMain:
                 f"  {name}: noiseSigma={sig:.3f} "
                 f"lowNoiseRatio={low:.3f} highNoiseRatio={high:.3f}"
             )
-        if showPlots:
-            nd.Plot(nres)
+        nd.Plot(nres)
+        plt.show()
 
         print("-" * 60)
 
@@ -66,8 +68,8 @@ class CLIMain:
         print("  test scores:")
         for name, val in fres.scores.items():
             print(f"    {name}: {val:.3f}")
-        if showPlots:
-            fd.Plot(fres)
+        fd.Plot(fres)
+        plt.show()
 
         print("-" * 60)
         print("Analysis complete.")

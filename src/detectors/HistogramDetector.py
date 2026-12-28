@@ -137,4 +137,4 @@ class HistogramDetector:
         ax[2].imshow(result.blockMask, cmap="gray")
         ax[2].set_title("Binarized suspicious blocks")
         plt.tight_layout()
-        plt.show()
+        return fig

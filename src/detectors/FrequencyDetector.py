@@ -279,4 +279,4 @@ class FrequencyDetector:
         ax[3].imshow(result.blockMask, cmap="gray")
         ax[3].set_title("Binarized suspicious blocks")
         plt.tight_layout()
-        plt.show()
+        return fig
